@@ -1,7 +1,12 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Gordea_George_Lab1.Data;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+builder.Services.AddDbContext<Gordea_George_Lab1Context>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("Gordea_George_Lab1Context") ?? throw new InvalidOperationException("Connection string 'Gordea_George_Lab1Context' not found.")));
 
 var app = builder.Build();
 
